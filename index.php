@@ -48,12 +48,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
       <div class="form-group">
         <label class="form-label" for="password">Password</label>
-        <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
+        <div style="position: relative; display: flex; align-items: center;">
+          <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password" style="padding-right: 40px;">
+          <i class="fas fa-eye" id="togglePassword" style="position: absolute; right: 14px; cursor: pointer; color: #64748b;"></i>
+        </div>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;"><i class="fas fa-sign-in-alt"></i> Masuk</button>
     </form>
     <p style="text-align:center;margin-top:20px;font-size:.875rem;color:#64748b;">Belum punya akun? <a href="register.php" style="font-weight:600;">Daftar</a></p>
   </div>
 </div>
+
+<script>
+  const togglePassword = document.getElementById('togglePassword');
+  const passwordInput = document.getElementById('password');
+
+  togglePassword.addEventListener('click', function () {
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+    this.classList.toggle('fa-eye');
+    this.classList.toggle('fa-eye-slash');
+  });
+</script>
 </body>
 </html>
